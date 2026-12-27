@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where am I?</title>
+<meta name="description" content="A two-player landmark guessing game for the TV. Travel on foot, by bike, by drone or by train and work out where you are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd02f'/%3E%3Cpath d='M16 5a8 8 0 00-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 00-8-8z' fill='%23ff5b45'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section class="left">
+  <div class="tv"><div class="scr"><canvas id="cv" width="1280" height="720" role="img" aria-label="Cartoon clip of a mystery place"></canvas>
+    <div id="sign" hidden></div><div id="banner" hidden></div></div></div>
+  <div class="pip"><svg id="bird" viewBox="0 0 120 120" aria-hidden="true"><path d="M50 98v16m-7 0h13M68 98v16m-7 0h13" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M14 72c4-26 26-38 48-34 20 4 26 20 22 38-4 18-18 26-34 26S10 92 4 82z" fill="#fff"/><path d="M22 72c12-14 34-14 46 0-8 18-32 22-46 0z" fill="#cfe3f2"/><path d="M58 46C54 22 62 8 78 8s22 14 16 24c-6 10-14 10-14 26z" fill="#fff"/><path d="M88 16l32 14c-4 26-28 32-36 12z" fill="#ff8a1f"/><path d="M88 16l32 14-34 4z" fill="#ffb347"/><circle cx="80" cy="20" r="4.500" fill="#3b1a50"/><path d="M62 11c4-10 22-12 28-3z" fill="#2f7fc4"/><path d="M88 8l12 3" stroke="#1f5a91" stroke-width="5" stroke-linecap="round"/></svg><p id="talk" aria-live="polite"></p></div>
+</section>
+<section class="right">
+  <div id="scores"></div>
+  <div id="panel"></div>
+</section>
+</main>
+<script src="art.js"></script><script src="landmarks.js"></script><script src="places.js"></script><script src="rules.js"></script><script src="travel.js"></script><script src="game.js"></script>
+</body></html>
