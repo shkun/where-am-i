@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;margin-bottom:.9rem;font-size:1rem}td,
 @media (min-aspect-ratio:5/4){
   /* TV and laptop: picture on the left, everything to press on the right. Sizes follow the screen width. */
   html{font-size:1.55vw}main{max-width:none;padding:2.6vh 3vw 2vh;display:grid;grid-template-columns:65vw 1fr;grid-gap:2.2vw}
-  .pip{margin:1.6vh 0 0}#talk{font-size:1.25rem;min-height:5.4rem}button{min-height:4.25rem;margin-bottom:.85rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
+  .pip{margin:1.6vh 0 0}#talk{font-size:1.25rem;min-height:5.4rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
 }
 @media (min-aspect-ratio:19/10){main{grid-template-columns:122vh 1fr}html{font-size:2.7vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
