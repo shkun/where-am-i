@@ -1,5 +1,7 @@
 // Game rules with no drawing or page code, so tests can check them.
 const TOTAL=50,PER_LEVEL=10;
+// Seconds to answer: first try, then second try after the clue. Running out counts as a wrong try.
+const SECONDS=[30,15];
 const shuffle=(a,rand)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
 const levelOf=i=>Math.floor(i/PER_LEVEL);
 // Players take turns. Whoever goes first swaps each level, so nobody always gets the first question.

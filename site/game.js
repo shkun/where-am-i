@@ -32,7 +32,7 @@ function show(focus){
     const l=LEVELS[level()];say=level()?'Level '+(level()+1)+'! The places are getting trickier.':'Take turns with the remote. '+NAMES[turn()]+' goes first!';
     h='<h2>Level '+(level()+1)+' of 5: '+l.name+'</h2>'+bars()+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.</p>'+btn('go',level()?'Next level':"Let's go!",'go')+btn('menu','Menu','quiet');
   }else if(f=='play'){
-    say=S.miss.length?'Good try! Clue: '+place().clue:NAMES[turn()]+', where are we?';
+    say=S.miss.length?(S.miss[S.miss.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+place().clue:NAMES[turn()]+', where are we?';
     h='<h2>Question '+(S.i+1)+' of 50</h2>'+S.opts.map((o,k)=>btn('o'+k,label(placeAt(o)),'',S.miss.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
   }else if(f=='yes'){
     const p=S.pts[S.i];say=(p?'Yes! ':'It was ')+(p?'You found ':'')+place().see+'. '+place().fact;
@@ -48,13 +48,23 @@ function show(focus){
   const el=(focus&&$(focus))||$('panel').querySelector('.go')||$('panel').querySelector('button:not([disabled])');if(el)el.focus();
 }
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
-function ask(){S.phase='play';S.miss=[];S.opts=makeChoices(q(),Math.random);t=0;lockUntil=Date.now()+700;banner(NAMES[turn()]+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
+function ask(){S.phase='play';S.miss=[];S.left=SECONDS[0];S.opts=makeChoices(q(),Math.random);t=0;lockUntil=Date.now()+700;banner(NAMES[turn()]+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function levelUp(){S.phase='level';t=0;const l=LEVELS[level()];banner('Level '+(level()+1)+'<small>'+l.name+'</small>','#3b1a50',1e9);save();show()}
 function pick(k){
   if(S.miss.indexOf(k)>=0)return;
   if(placeAt(S.opts[k])==place()){S.pts.push(pointsFor(level(),S.miss.length));tones([523,659,784,1047])}
-  else{S.miss.push(k);tones([330,262]);if(S.miss.length<2){save();show();return}S.pts.push(0)}
+  else if(missed(k))return;
   S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+500;save();show();
+}
+// A wrong pick, or running out of time (k = -1). Returns true if the player still has a second try.
+function missed(k){S.miss.push(k);tones([330,262]);if(S.miss.length<2){S.left=SECONDS[1];lockUntil=Date.now()+(k<0?700:0);save();show();return true}S.pts.push(0);return false}
+function timeUp(){if(missed(-1))return;S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+700;save();show()}
+// The bar shrinks from full to empty and turns red for the last few seconds. It waits during the menu and the turn banner.
+function drawTimer(d){
+  const b=$('timer'),on=S.phase=='play'&&!paused;
+  if(on&&$('banner').hidden){S.left=Math.max(0,S.left-Math.min(1,d/1000));if(!S.left){timeUp();return drawTimer(0)}}
+  const part=S.phase=='play'?S.left/SECONDS[S.miss.length?1:0]*100:0;
+  b.className=S.phase=='play'?(S.left<=6?'on low':'on'):'';b.firstChild.style.width=part+'%';b.setAttribute('aria-valuenow',Math.round(part));
 }
 function press(id){
   if(Date.now()<lockUntil)return;
@@ -63,10 +73,10 @@ function press(id){
   else if(id.slice(0,2)=='c-'){S.mode=n;save();show(id)}
   else if(/^o\d$/.test(id))pick(+id.slice(1));
   else if(id=='start'){full();guard();S=fresh(S.mode);levelUp()}
-  else if(id=='resume'){full();guard();S=saved;$('banner').hidden=true;if(S.phase=='level')levelUp();else{t=S.phase=='yes'?17:0;show()}}
+  else if(id=='resume'){full();guard();S=saved;$('banner').hidden=true;if(S.phase=='level')levelUp();else{if(S.left==null)S.left=SECONDS[0];t=S.phase=='yes'?17:0;show()}}
   else if(id=='go'){$('banner').hidden=true;ask()}
   else if(id=='next'){if(S.i==TOTAL-1){S.phase='end';save();tones([523,659,784,1047,1319]);show()}else{S.i++;S.i%PER_LEVEL?ask():levelUp()}}
-  else if(id=='menu'){paused=true;show()}
+  else if(id=='menu'){paused=true;save();show()}
   else if(id=='back'){paused=null;last=0;show()}
   else if(id=='sound'){S.sound=!S.sound;save();show(id);tones([660])}
   else if(id=='home'){paused=null;saved=load();$('banner').hidden=true;const m=S.mode;S=fresh(m);t=9;show()}
@@ -107,6 +117,7 @@ function frame(now){
   requestAnimationFrame(frame);
   const d=last?now-last:33;if(last&&d<30)return;last=now;
   if(!$('banner').hidden&&Date.now()>bannerUntil)$('banner').hidden=true;
+  drawTimer(d);
   if(paused||S.phase=='level')return;
   if(S.phase=='title'){t+=Math.min(.1,d/1000);if(t>25){t=6;demo++}}
   else if($('banner').hidden)t+=Math.min(.1,d/1000)*1.15;

@@ -17,7 +17,7 @@ Arrows move, OK/Enter picks, Back opens the menu, and 1 to 4 pick an answer. A m
 | 4 Adventurer | 40 | 20 |
 | 5 Globe master | 50 | 25 |
 
-Each player answers 25 questions, five per level. A wrong first try gives a clue.
+Each player answers 25 questions, five per level. A bar under the picture shows the time left: 30 seconds for the first try and 15 for the second. A wrong first try, or running out of time, gives a clue. The bar waits while the menu is open. To change the times, edit `SECONDS` in `rules.js`.
 
 ## Files
 Plain HTML, CSS and JavaScript in `site/`, with no build step.
