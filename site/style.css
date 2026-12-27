@@ -1,4 +1,8 @@
-/* No flex gap, aspect-ratio or inset here: older TV browsers don't know them. */
+/* Laid out with flexbox and percentages only. LG TVs from 2018 and 2019 don't know CSS grid,
+   and flex gap, aspect-ratio, inset, clamp() and min() came later still. */
+@font-face{font-family:Fredoka;font-weight:500;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2");font-display:swap}
 :root{--sun:#ffd02f;--deep:#f2b400;--ink:#3b1a50;--hot:#ff5b45;--paper:#fffaf0;--a:#c93420;--b:#1c68a8}
 *{box-sizing:border-box;margin:0}
 html{font-size:18px}
@@ -18,19 +22,19 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #sign{position:absolute;left:0;right:0;bottom:5%;text-align:center}#sign div{display:inline-block;background:var(--paper);border-radius:.9rem;padding:.2rem 1.3rem;font-weight:700;font-size:1.7rem;line-height:1.1;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}#sign span{display:block;font-size:.55em;font-weight:500}
 #banner{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;font-weight:700;font-size:2.1rem;line-height:1.15}#banner small{font-size:.52em;font-weight:500}
 @keyframes pop{from{transform:scale(.3)}}@keyframes hop{50%{transform:translateY(-.8rem)}}
-.pip{display:grid;grid-template-columns:5.4rem minmax(0,1fr);align-items:center;margin:.5rem 0 1rem}.pip svg{width:5rem;overflow:visible}.pip svg.yay{animation:hop .45s ease-in-out 5}
-#talk{background:var(--paper);border-radius:1.1rem;padding:.7rem 1rem;min-height:4.2rem;display:flex;align-items:center;font-size:1.1rem}
-#scores{display:grid;grid-template-columns:1fr 1fr;grid-gap:.7rem;margin-bottom:1rem}
+.pip{display:flex;align-items:center;margin:.5rem 0 1rem}.pip svg{width:5rem;height:5rem;flex:none;margin-right:.4rem;overflow:visible}.pip svg.yay{animation:hop .45s ease-in-out 5}
+#talk{background:var(--paper);border-radius:1.1rem;padding:.7rem 1rem;min-height:4.2rem;flex:1;min-width:0;display:flex;align-items:center;font-size:1.1rem}
+#scores{display:flex;margin-bottom:1rem}.who{flex:1}.who+.who{margin-left:.7rem}
 .who{border-radius:1rem;padding:.35rem .4rem;text-align:center;color:var(--ink);background:var(--deep);font-size:.95rem}.who b{display:block;font-size:1.7rem;line-height:1.05;font-weight:700}
 .who.a.now{background:var(--a);color:#fff}.who.b.now{background:var(--b);color:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:0 .8rem}
+.two{display:flex;flex-wrap:wrap;justify-content:space-between}.two button{width:48.3%}
 h1{font-size:2rem;line-height:1.05;margin-bottom:.3rem}h2{font-size:1.25rem;line-height:1.15;margin-bottom:.7rem}.sub{margin-bottom:.8rem}
-.lv{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:.35rem;margin-bottom:.8rem}.lv i{height:.6rem;border-radius:.3rem;background:var(--deep);overflow:hidden}.lv i u{display:block;height:100%;background:var(--ink)}
+.lv{display:flex;margin-bottom:.8rem}.lv i+i{margin-left:.35rem}.lv i{flex:1;height:.6rem;border-radius:.3rem;background:var(--deep);overflow:hidden}.lv i u{display:block;height:100%;background:var(--ink)}
 table{width:100%;border-collapse:collapse;margin-bottom:.9rem;font-size:1rem}td,th{padding:.2rem .3rem;text-align:right;font-weight:500;border-bottom:2px solid var(--deep)}td:first-child,th:first-child{text-align:left}
 @media (min-aspect-ratio:5/4){
   /* TV and laptop: picture on the left, everything to press on the right. Sizes follow the screen width. */
-  html{font-size:1.55vw}main{max-width:none;padding:2.6vh 3vw 2vh;display:grid;grid-template-columns:65vw 1fr;grid-gap:2.2vw}
+  html{font-size:1.55vw}main{max-width:none;padding:2.6vh 3vw 2vh;display:flex;align-items:flex-start}.left{width:65vw;flex:none}.right{flex:1;min-width:0;margin-left:2.2vw}
   .pip{margin:1.6vh 0 0}#talk{font-size:1.25rem;min-height:5.4rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
 }
-@media (min-aspect-ratio:19/10){main{grid-template-columns:122vh 1fr}html{font-size:2.7vh}}
+@media (min-aspect-ratio:19/10){.left{width:122vh}html{font-size:2.7vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

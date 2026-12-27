@@ -3,7 +3,6 @@
 <title>Where am I?</title>
 <meta name="description" content="A two-player landmark guessing game for the TV. Travel on foot, by bike, by drone or by train and work out where you are.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd02f'/%3E%3Cpath d='M16 5a8 8 0 00-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 00-8-8z' fill='%23ff5b45'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css"></head>
 <body><main>
 <section class="left">
@@ -16,5 +15,9 @@
   <div id="panel"></div>
 </section>
 </main>
+<script>
+// Plain old JavaScript: if this browser is too old for the game, say so instead of showing a blank page.
+window.onload=function(){if(!window.gameReady){document.getElementById('talk').innerHTML='This TV browser is too old to run the game. Try a laptop or tablet connected to the TV, or a streaming stick with its own browser.'}};
+</script>
 <script src="art.js"></script><script src="landmarks.js"></script><script src="places.js"></script><script src="rules.js"></script><script src="travel.js"></script><script src="game.js"></script>
 </body></html>

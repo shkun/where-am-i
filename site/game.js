@@ -62,8 +62,8 @@ function press(id){
   if(id.slice(0,2)=='m-'){S.mode=n;t=9;show(id)}
   else if(id.slice(0,2)=='c-'){S.mode=n;save();show(id)}
   else if(/^o\d$/.test(id))pick(+id.slice(1));
-  else if(id=='start'){full();S=fresh(S.mode);levelUp()}
-  else if(id=='resume'){full();S=saved;$('banner').hidden=true;if(S.phase=='level')levelUp();else{t=S.phase=='yes'?17:0;show()}}
+  else if(id=='start'){full();guard();S=fresh(S.mode);levelUp()}
+  else if(id=='resume'){full();guard();S=saved;$('banner').hidden=true;if(S.phase=='level')levelUp();else{t=S.phase=='yes'?17:0;show()}}
   else if(id=='go'){$('banner').hidden=true;ask()}
   else if(id=='next'){if(S.i==TOTAL-1){S.phase='end';save();tones([523,659,784,1047,1319]);show()}else{S.i++;S.i%PER_LEVEL?ask():levelUp()}}
   else if(id=='menu'){paused=true;show()}
@@ -82,14 +82,24 @@ function move(dx,dy){
   all.forEach(b=>{const p=mid(b),x=p[0]-m[0],y=p[1]-m[1],fwd=x*dx+y*dy,side=Math.abs(x*dy)+Math.abs(y*dx);if(b!=cur&&fwd>4&&(dy||side<fwd)&&fwd+side*.6<score){score=fwd+side*.6;best=b}});
   if(best){best.focus();if(best.scrollIntoView)best.scrollIntoView({block:'nearest'})}
 }
+// TVs name their keys differently, so check the key's name first and its number second.
+const NAMED={ArrowLeft:37,Left:37,ArrowUp:38,Up:38,ArrowRight:39,Right:39,ArrowDown:40,Down:40,Enter:13,Select:13,OK:13,GoBack:27,BrowserBack:27,XF86Back:27,Escape:27,Backspace:27};
+const BACK_KEYS=[27,8,461,10009,166,4];
+let backAt=0;
+function goBack(){if(Date.now()-backAt<400)return;backAt=Date.now();lockUntil=0;press(paused?'back':S.phase=='end'?'home':'menu')}
 document.addEventListener('keydown',e=>{
-  const k=e.keyCode,arrows={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]};
+  const k=NAMED[e.key]||e.keyCode||e.which,arrows={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]};
   if(arrows[k]){e.preventDefault();move(arrows[k][0],arrows[k][1])}
-  // Back: 461 on LG, 10009 on Samsung, Escape or Backspace elsewhere. On the title screen it leaves as usual.
-  else if((k==461||k==10009||k==27||k==8)&&S.phase!='title'){e.preventDefault();press(paused?'back':S.phase=='end'?'home':'menu')}
-  else if(S.phase=='play'&&!paused&&k>=49&&k<=52){const b=$('o'+(k-49));if(b&&!b.disabled)press(b.id)}
-  else if(k==13&&(e.repeat||Date.now()<lockUntil))e.preventDefault();
+  else if(BACK_KEYS.indexOf(k)>=0){if(S.phase!='title'){e.preventDefault();goBack()}}
+  else if(k==13){const b=document.activeElement;e.preventDefault();if(!e.repeat&&b&&b.tagName=='BUTTON'&&!b.disabled)press(b.id)}
+  else{const d=k>=96&&k<=105?k-96:k-48,b=S.phase=='play'&&!paused&&d>=1&&d<=4&&$('o'+(d-1));if(b&&!b.disabled)press(b.id)}
 });
+// Many TV browsers (LG's included) keep Back for themselves and leave the page.
+// A spare history step catches that during a game, so Back opens the menu instead.
+const guard=()=>{try{history.pushState({game:1},'')}catch(e){}};
+window.addEventListener('popstate',()=>{if(S.phase!='title'){guard();goBack()}});
+// Remotes with a pointer, such as LG's Magic Remote: the button under the pointer lights up.
+$('panel').addEventListener('mouseover',e=>{let b=e.target;while(b&&b.tagName!='BUTTON')b=b.parentNode;if(b&&!b.disabled&&document.activeElement!=b)b.focus()});
 
 // Draws the clip. If the TV can't keep up, the picture is drawn at a lower size instead of stuttering.
 const SIZES=[[1280,720],[960,540],[640,360]];let size=0,slow=0,frames=0;
@@ -105,5 +115,5 @@ function frame(now){
   frames++;if(performance.now()-begun>28||d>70)slow++;
   if(frames==45){if(slow>22&&size<2){size++;$('cv').width=SIZES[size][0];$('cv').height=SIZES[size][1]}frames=slow=0}
 }
-show();requestAnimationFrame(frame);
+show();requestAnimationFrame(frame);window.gameReady=true;
 })();

@@ -29,7 +29,7 @@ Plain HTML, CSS and JavaScript in `site/`, with no build step.
 - `game.js`: screens, remote control, saving and sound
 
 To change a place, edit its line in `places.js`, and its drawing in `landmarks.js` if needed. Keep ten places per level.
-The code avoids newer JavaScript on purpose, because TV browsers are often several years old.
+The code avoids newer JavaScript on purpose, because TV browsers are often several years old. It has been played in browser engines from 2018 (Chrome 66) and 2019 (Chrome 76) as well as a current one. The font is bundled, so nothing loads from another site.
 
 ## Tests and publishing
 Run `node --test tests/game.test.js` (Node 22). Every push to `main` runs the tests, then publishes `site/` to GitHub Pages.
